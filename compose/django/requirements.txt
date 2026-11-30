@@ -96,7 +96,7 @@ six==1.16.0
 social-auth-app-django==5.6.0
 social-auth-core==4.4.2
 sparse==0.14.0
-sqlparse==0.4.4
+sqlparse==0.6.0
 statsmodels==0.14.0
 sympy==1.12
 tables==3.8.0
