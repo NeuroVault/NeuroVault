@@ -14,7 +14,7 @@ click-repl==0.3.0
 cmake==3.27.1
 cognitiveatlas==0.1.11
 contourpy==1.1.0
-cryptography==41.0.3
+cryptography==50.0.0
 cycler==0.11.0
 Cython==0.29.36
 defusedxml==0.7.1
