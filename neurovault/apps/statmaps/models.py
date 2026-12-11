@@ -4,7 +4,6 @@ import shutil
 import stat
 from datetime import datetime
 from gzip import GzipFile
-import uuid
 
 import nibabel as nb
 from django.contrib.auth.models import User
@@ -790,7 +789,7 @@ class Collection(models.Model):
         return_cid = self.id
         if self.private:
             if self.private_token is None:
-                self.private_token = str(uuid.uuid4())[:8]
+                # save() gives a private collection its token
                 self.save()
             return_cid = self.private_token
         return reverse("statmaps:collection_details", args=[str(return_cid)])
@@ -806,6 +805,12 @@ class Collection(models.Model):
             self.DOI = None
         if self.private_token is not None and self.private_token.strip() == "":
             self.private_token = None
+        if self.private and self.private_token is None:
+            # The same token the web form gives: eight capitals, which is what
+            # get_collection() and the image API recognise as a private link.
+            from neurovault.apps.statmaps.utils import generate_url_token
+
+            self.private_token = generate_url_token()
 
         if self.DOI and not self.private and not self.doi_add_date:
             self.doi_add_date = timezone.now()
